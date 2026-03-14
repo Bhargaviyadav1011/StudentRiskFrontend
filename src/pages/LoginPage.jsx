@@ -22,11 +22,12 @@ export default function LoginPage() {
       else if (role === 'FACULTY') navigate('/faculty');
       else navigate('/student');
     } catch (err) {
-      if (err.response?.data?.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Invalid credentials or role mismatch. Please try again.');
-      }
+      const msg =
+        err.response?.data?.message ||
+        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        err.message ||
+        'Login failed.';
+      setError(typeof msg === 'string' ? msg : 'Login failed.');
     } finally {
       setLoading(false);
     }
