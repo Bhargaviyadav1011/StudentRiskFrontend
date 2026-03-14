@@ -6,8 +6,9 @@ const API = axios.create({
 
 // Attach JWT token to every request
 API.interceptors.request.use((config) => {
+  const isAuthRequest = config.url?.startsWith('/auth/');
   const token = localStorage.getItem('token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (token && !isAuthRequest) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
