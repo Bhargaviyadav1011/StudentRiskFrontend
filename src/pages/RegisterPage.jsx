@@ -44,7 +44,6 @@ export default function RegisterPage() {
         }),
         ...(form.role === 'FACULTY' && {
           designation: form.designation || 'Professor',
-          designation: form.designation || 'Professor',
         }),
       };
       const res = await API.post('/auth/register', payload);
@@ -54,7 +53,11 @@ export default function RegisterPage() {
       else if (role === 'FACULTY') navigate('/faculty');
       else navigate('/student');
     } catch (err) {
-      const msg = err.response?.data?.message || err.response?.data || 'Registration failed. Username may already exist.';
+      const msg =
+        err.response?.data?.message ||
+        (typeof err.response?.data === 'string' ? err.response.data : null) ||
+        err.message ||
+        'Registration failed.';
       setError(typeof msg === 'string' ? msg : 'Registration failed.');
     } finally {
       setLoading(false);
